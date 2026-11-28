@@ -927,6 +927,119 @@ def _with_vault_urls(data: dict[str, Any]) -> dict[str, Any]:
     return data
 
 
+@mcp.tool()
+async def audit_silent_failures_tool(
+    filename: str,
+    content: str,
+    abaqus_release: str = "2021",
+) -> str:
+    """Audit an Abaqus Python script, .inp deck, or solver log for silent-failure traps.
+
+    Catches 7 high-impact 'JOB COMPLETED but WRONG answer' traps:
+    Py2.7 syntax breaks, unprotected empty geometric selectors, missing *Density,
+    missing section assignments, C3D8R bending hourglass risk, E=210 GPa/density=7850
+    unit mismatches, and skipped plasticity calculation warnings.
+    """
+    from studio.engine import audit_silent_failures
+
+    result = audit_silent_failures(filename=filename, content=content, abaqus_release=abaqus_release)
+    return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+async def analyze_nonconvergence_and_patch_tool(
+    msg_text: str = "",
+    sta_text: str = "",
+    dat_text: str = "",
+    inp_text: str = "",
+) -> str:
+    """Diagnose Abaqus non-convergence/errors and generate a minimal .inp unified diff patch."""
+    from studio.engine import analyze_failure_bundle
+
+    result = analyze_failure_bundle(
+        msg_text=msg_text,
+        sta_text=sta_text,
+        dat_text=dat_text,
+        inp_text=inp_text,
+    )
+    return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+async def autofix_silent_failures_tool(
+    filename: str,
+    content: str,
+    abaqus_release: str = "2021",
+) -> str:
+    """Deterministically auto-fix caught Abaqus silent-failure traps and return unified diff + new score."""
+    from studio.advanced import autofix_silent_failures
+
+    result = autofix_silent_failures(filename=filename, content=content, abaqus_release=abaqus_release)
+    return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+async def run_autonomous_design_optimization_tool(
+    length_mm: float = 100.0,
+    load_n: float = 500.0,
+    max_mises_mpa: float = 180.0,
+    max_deflection_mm: float = 0.8,
+    max_iterations: int = 3,
+) -> str:
+    """Run a closed-loop minimum-weight cantilever optimization on real local Abaqus."""
+    from studio.v2_autonomous import run_autonomous_design_optimization
+
+    result = run_autonomous_design_optimization(
+        length_mm=length_mm,
+        load_n=load_n,
+        max_mises_mpa=max_mises_mpa,
+        max_deflection_mm=max_deflection_mm,
+        max_iterations=max_iterations,
+    )
+    return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+async def run_step_fsd_tool(
+    step_path: str = "",
+    instruction: str = "左侧固定，右端承受 2500 N 向下载荷，Q235 钢，安全系数 1.5",
+) -> str:
+    """Full Self-Driving FEA: import ANY .step/.stp CAD into local Abaqus, auto-mesh C3D10, apply BCs/loads, solve, compute Safety Factor, and export standalone 3D Stress HTML + Word (.docx) report."""
+    from pathlib import Path
+
+    from studio.v3_fsd import (
+        ensure_sample_step_part,
+        parse_step_nl_instruction,
+        run_step_fsd_pipeline,
+    )
+
+    fp = Path(step_path) if step_path.strip() else ensure_sample_step_part()
+    cfg = parse_step_nl_instruction(instruction)
+    result = run_step_fsd_pipeline(
+        step_path=fp,
+        fixed_face=cfg["fixed_face"],
+        load_face=cfg["load_face"],
+        load_n=float(cfg["load_n"]),
+        load_dir=cfg["load_dir"],
+        material_id=cfg["material_id"],
+        safety_factor_req=float(cfg["safety_factor_req"]),
+    )
+    return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+async def run_universal_inp_healer_tool(
+    inp_text: str = "",
+    max_rounds: int = 2,
+) -> str:
+    """Autonomously solve and multi-round heal ANY non-convergent Abaqus .inp (contact, plasticity, buckling) via physics escalation."""
+    from studio.v3_fsd import build_nonlinear_instability_sample_inp, run_universal_inp_healer
+
+    src = inp_text if inp_text.strip() else build_nonlinear_instability_sample_inp()
+    result = run_universal_inp_healer(inp_text=src, max_rounds=max_rounds)
+    return json.dumps({k: v for k, v in result.items() if k != "final_patched_inp"}, ensure_ascii=False, indent=2)
+
+
 # ── Resources ─────────────────────────────────────────────────────
 
 @mcp.resource("benchmark://cases", description="All benchmark case definitions")

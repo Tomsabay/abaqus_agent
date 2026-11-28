@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abaqus Agent Studio v3.0 — FSD for FEA · STEP 自动仿真 · 3D 应力场 · 多轮自愈</title>
+  <link rel="stylesheet" href="/static/studio.css" />
+  <script src="/static/vendor/three.min.js"></script>
+  <script src="/static/vendor/OrbitControls.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">ABAQUS<em>AGENT</em></span>
+      <span class="brand-pill">v3.0 FSD</span>
+    </div>
+
+    <nav class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-tab="fsd">🎯 STEP 自动仿真</button>
+      <button class="mode-tab" data-tab="odb">🔥 3D 应力场</button>
+      <button class="mode-tab" data-tab="rescue">⚡ 不收敛自愈</button>
+      <button class="mode-tab" data-tab="opt">🚀 自主减重</button>
+      <button class="mode-tab" data-tab="guard">🛡️ 算错防火墙</button>
+      <button class="mode-tab" data-tab="model">🧊 INP 3D 建模</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="env-pill" id="env-pill"><span class="dot"></span><span id="env-text">检测 Abaqus...</span></div>
+      <button class="ghost-btn" id="btn-llm-modal">⚙️ LLM</button>
+      <button class="ghost-btn" id="btn-mcp-modal">🔌 MCP</button>
+      <a class="ghost-btn" href="/workbench" title="旧版工作台">旧版 ↗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ═══ TAB 0 (v3.0 FLAGSHIP): ARBITRARY .STEP CAD -> FULL SELF-DRIVING ABAQUS ═══ -->
+    <section class="panel active" id="tab-fsd">
+      <div class="hero-strip">
+        <div>
+          <h1>任意 .STEP 零件全自动仿真闭环 <span class="tag-emerald">FSD for FEA · STEP → C3D10 → ODB → 3D HTML + Word</span></h1>
+          <p>拖入 SolidWorks / UG / CATIA 导出的<b>任意三维 <code>.step / .stp</code> 零件</b>，一句话交代工况，Agent 全自动完成 Abaqus 导入、几何选面、二次四面体网格、真机求解、安全系数校核，30 秒直出<b>免安装交互式 3D 应力报告 + Word 计算书</b>！</p>
+        </div>
+        <div class="hero-actions">
+          <label class="btn-primary" for="fsd-step-input">📂 上传任意 .step / .stp 零件</label>
+          <input type="file" id="fsd-step-input" accept=".step,.stp" hidden />
+        </div>
+      </div>
+
+      <div class="grid-opt">
+        <div class="card">
+          <div class="card-head">
+            <h3>① 选零件 + 一句话设定工况</h3>
+            <span class="chip" id="fsd-file-badge">内置实测：L_Bracket_Mounting.step</span>
+          </div>
+          <div class="form-grid">
+            <label>自然语言工况指令（实时解析下方参数）
+              <textarea id="fsd-nl-input" class="input-full" rows="3" style="resize:vertical;font-family:inherit">左侧固定，右端承受 2500 N 向下载荷，选 Q235 钢，安全系数要求 1.5</textarea>
+            </label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="qchip fsd-preset" data-nl="左侧固定，右端承受 2500 N 向下载荷，选 Q235 钢，安全系数 1.5">Q235 钢 2.5kN</button>
+              <button class="qchip fsd-preset" data-nl="左侧固定，右端承受 3.5 kN 向下载荷，选 6061 铝合金，安全系数 1.5">6061 铝 3.5kN</button>
+              <button class="qchip fsd-preset" data-nl="底面固定，右端承受 5 kN 向下载荷，选钛合金，安全系数 2.0">钛合金 5kN</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <label>固定约束面
+                <select id="fsd-fixed" class="select-full">
+                  <option value="x_min" selected>左侧面 (X_min)</option>
+                  <option value="y_min">底面 (Y_min)</option>
+                  <option value="z_min">背面 (Z_min)</option>
+                  <option value="x_max">右侧面 (X_max)</option>
+                  <option value="y_max">顶面 (Y_max)</option>
+                  <option value="z_max">前面 (Z_max)</option>
+                </select>
+              </label>
+              <label>施加载荷面
+                <select id="fsd-load-face" class="select-full">
+                  <option value="x_max" selected>右侧面 (X_max)</option>
+                  <option value="y_max">顶面 (Y_max)</option>
+                  <option value="z_max">前面 (Z_max)</option>
+                  <option value="x_min">左侧面 (X_min)</option>
+                  <option value="y_min">底面 (Y_min)</option>
+                  <option value="z_min">背面 (Z_min)</option>
+                </select>
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <label>材料牌号
+                <select id="fsd-mat" class="select-full">
+                  <option value="Q235" selected>Q235B 钢 (σy=235 MPa)</option>
+                  <option value="45_steel">45# 钢 (σy=355 MPa)</option>
+                  <option value="AL6061">6061-T6 铝 (σy=276 MPa)</option>
+                  <option value="TI64">Ti-6Al-4V 钛 (σy=880 MPa)</option>
+                  <option value="SUS304">304 不锈钢 (σy=205 MPa)</option>
+                </select>
+              </label>
+              <label>载荷 (N) & 目标安全系数
+                <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:6px">
+                  <input type="number" id="fsd-load-n" class="input-full" value="2500" />
+                  <input type="number" id="fsd-sf-req" class="input-full" step="0.1" value="1.5" />
+                </div>
+              </label>
+            </div>
+          </div>
+          <button class="btn-emerald full-btn" id="btn-run-fsd" style="margin-top:14px">🚀 启动真机 Abaqus STEP 全自动仿真 (约 26s)</button>
+          <div id="fsd-status-note" style="font-size:12px;color:#94a3b8;margin-top:8px;line-height:1.5">
+            内置 AP214 工业带孔圆角 L 型支架（100×80×50 mm），也可直接上传你自己的 SolidWorks / UG <code>.step</code>！
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap">
+            <h3 id="fsd-result-title">② STEP 真机闭环仿真结果与 3D 应力场</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="qchip" id="btn-fsd-view-3d" style="border-color:#38bdf8;color:#38bdf8">🔥 在全屏 3D 视口打开</button>
+              <a class="qchip" id="btn-fsd-dl-3d" href="/api/studio/v2/3d-html/l_bracket_fsd" style="border-color:#22c55e;color:#86efac;text-decoration:none">🌐 下载独立 3D HTML</a>
+              <a class="qchip" id="btn-fsd-dl-docx" href="#" style="display:none;border-color:#60a5fa;color:#93c5fd;text-decoration:none">📘 下载 Word 计算书 (.docx)</a>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="metric-card"><div class="m-label">最大 Von Mises 应力</div><div class="m-value" id="f-mises">124.9 MPa</div><div class="m-sub" id="f-util">屈服利用率 53.1%（预加载实测）</div></div>
+            <div class="metric-card"><div class="m-label">最大总位移 |U|</div><div class="m-value" id="f-umag">0.255 mm</div><div class="m-sub" id="f-mesh">C3D10 · 2,602 节点 / 1,442 单元</div></div>
+            <div class="metric-card"><div class="m-label">静态安全系数 SF</div><div class="m-value ok" id="f-sf">1.88 [PASS]</div><div class="m-sub" id="f-sf-req">要求 SF ≥ 1.5 · 867.5 g</div></div>
+            <div class="metric-card"><div class="m-label">闭环端到端耗时</div><div class="m-value" id="f-wall">26.05 s</div><div class="m-sub" id="f-geom">100×80×50 mm · 14 几何面</div></div>
+          </div>
+
+          <div class="stress3d-wrap" style="height:370px">
+            <div id="fsd-3d-canvas" style="width:100%;height:100%"></div>
+            <div class="stress3d-legend">
+              <div>Mises (MPa)</div>
+              <div id="f3d-leg-max">124.9</div>
+              <div class="s3d-leg-bar"></div>
+              <div id="f3d-leg-min">0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 1: NON-CONVERGENCE AUTO-HEALER ═══════════════════════════ -->
+    <section class="panel" id="tab-rescue">
+      <div class="hero-strip">
+        <div>
+          <h1>不收敛自动急救与通用多轮自愈 <span class="tag-cyan">Solver Doctor + Universal Multi-Round Healer</span></h1>
+          <p>拖入算炸的 <code>.msg / .sta / .dat / .inp</code> 毫秒级定位根因并生成最小补丁；或一键启动<b>通用多轮真机自愈</b>，对任意接触/屈曲/非线性 <code>.inp</code> 自动升级物理稳定化策略直到 <code>COMPLETED</code>！</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-secondary" id="btn-rescue-sample">🧪 样本1：弹塑性过载 (-5000N)</button>
+          <button class="btn-emerald" id="btn-universal-heal">🔥 样本2：非线性屈曲多轮真机自愈</button>
+          <label class="btn-primary" for="rescue-file-input">📂 拖入/选择日志与 INP</label>
+          <input type="file" id="rescue-file-input" multiple accept=".msg,.sta,.dat,.log,.inp,.txt" hidden />
+        </div>
+      </div>
+
+      <div class="dropzone" id="rescue-dropzone">
+        <span>将 Abaqus 作业目录里的 <b>.msg / .sta / .dat / .inp</b> 拖到这里（100% 本地离线解析，涉密模型零上传）</span>
+      </div>
+
+      <div class="kpi-strip" id="rescue-kpis">
+        <div class="metric-card">
+          <div class="m-label">作业状态 (.sta 尾行)</div>
+          <div class="m-value" id="r-status">等待样本</div>
+          <div class="m-sub" id="r-tail">点击上方样本 3 秒体验</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">增量 / 回切 / 迭代</div>
+          <div class="m-value" id="r-counts">—</div>
+          <div class="m-sub" id="r-steptime">完成分析步进度 Step Time</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">诊断耗时 (确定性引擎)</div>
+          <div class="m-value" id="r-ms">—</div>
+          <div class="m-sub" id="r-findings-cnt">16 条真机校准规则 · 0 幻觉</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-label">自动修复补丁</div>
+          <div class="m-value" id="r-patch-status">—</div>
+          <div class="m-sub" id="r-patch-sub">支持一键本地真机验证重算</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-head">
+            <h3>① 收敛与回切轨迹 (.sta 实时解析)</h3>
+            <span class="chip" id="r-chart-badge">Before vs After</span>
+          </div>
+          <div class="svg-chart-wrap" id="rescue-chart"></div>
+          <div class="physics-callout" id="rescue-physics-hint" style="display:none"></div>
+          <div class="card-head" style="margin-top:14px">
+            <h3>② 根因定位与工程修复建议</h3>
+          </div>
+          <div id="rescue-findings" class="findings-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>③ 自动生成的 .inp 最小修复补丁 (Unified Diff)</h3>
+            <button class="btn-emerald" id="btn-apply-solve" disabled>🚀 应用补丁并真机 Abaqus 重算</button>
+          </div>
+          <div class="diff-view" id="rescue-diff">加载或拖入包含 .inp 的失败作业后，此处将自动生成最小修复补丁。</div>
+          <div class="heal-result-banner" id="heal-result-banner" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 2: INTERACTIVE 3D ODB STRESS FIELD & 1-CLICK REPORT ══════ -->
+    <section class="panel" id="tab-odb">
+      <div class="hero-strip">
+        <div>
+          <h1>交互式 3D 应力场 & 一键交付计算书 <span class="tag-emerald">WebGL 3D Stress · 独立 3D HTML · Word · Excel</span></h1>
+          <p>真实 Abaqus ODB 逐节点 Mises 应力与位移矢量直接映射 3D WebGL（支持白底报告模式、实时变形动画与高清截图），一键导出<b>免装 Abaqus 即可旋转看应力的单文件 3D HTML 报告</b>！</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-secondary odb-3d-btn active" data-3dcase="bearing_block">🔩 3部件轴承座 (57k节点)</button>
+          <button class="btn-secondary odb-3d-btn" data-3dcase="l_bracket_fsd">🧩 STEP 工业支架 FSD</button>
+          <button class="btn-secondary odb-case-btn" data-case="plate_hole">🔴 开孔板拉伸</button>
+          <button class="btn-secondary odb-case-btn" data-case="cantilever">🟢 3D 悬臂梁</button>
+          <label class="btn-primary" for="odb-file-input">📂 上传任意 .odb</label>
+          <input type="file" id="odb-file-input" accept=".odb" hidden />
+        </div>
+      </div>
+
+      <div class="grid-odb">
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap">
+            <h3 id="odb-title">🔥 实时 3D 应力场 WebGL（左键旋转 · 滚轮缩放）</h3>
+            <span class="verdict-pill PASS" id="odb-verdict">3D 应力场就绪</span>
+          </div>
+          <div class="stress3d-toolbar">
+            <button class="qchip active" id="s3d-btn-mises">S, Mises (MPa)</button>
+            <button class="qchip" id="s3d-btn-umag">U, Magnitude (mm)</button>
+            <button class="qchip" id="s3d-btn-anim">▶ 播放变形动画</button>
+            <button class="qchip" id="s3d-btn-bg">☀️ 白底报告</button>
+            <button class="qchip" id="s3d-btn-snap">📷 截图</button>
+            <label class="s3d-slider-inline">变形 <input type="range" id="s3d-deform" min="0" max="100" value="30" /> <b id="s3d-deform-val">Auto</b></label>
+            <button class="btn-emerald" id="btn-export-3d-html" style="padding:5px 11px;font-size:12px">🌐 导出独立 3D HTML</button>
+          </div>
+          <div class="stress3d-wrap">
+            <div id="odb-3d-canvas"></div>
+            <div class="stress3d-legend">
+              <div id="s3d-leg-title">Mises (MPa)</div>
+              <div id="s3d-leg-max">—</div>
+              <div class="s3d-leg-bar"></div>
+              <div id="s3d-leg-min">0.00</div>
+            </div>
+          </div>
+          <div id="odb-images" class="contour-mini-row"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>刚性限值实时判定表（拖动限值立即翻转红绿灯）</h3>
+          </div>
+          <div id="odb-table-wrap"></div>
+
+          <div class="export-bar">
+            <div class="export-title">一键导出完整工程交付包（发给导师 / 甲方免装 Abaqus）</div>
+            <div class="export-btns">
+              <button class="btn-emerald" id="btn-export-3d-html-2">🌐 交互式 3D 应力单文件 (.html)</button>
+              <button class="btn-primary" data-export="docx">📘 导出 Word 计算书 (.docx)</button>
+              <button class="btn-secondary" data-export="xlsx">📗 导出 Excel 数据册 (.xlsx)</button>
+              <button class="btn-secondary" data-export="md">📝 导出 Markdown 报告</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 5 (v2.0): AUTONOMOUS DESIGN OPTIMIZATION LOOP ════════════ -->
+    <section class="panel" id="tab-opt">
+      <div class="hero-strip">
+        <div>
+          <h1>自主结构减重优化闭环 <span class="tag-cyan">Autonomous Multi-Iteration Abaqus Agent</span></h1>
+          <p>给定承重、许用应力与挠度红线，Agent 自主驱动本地 Abaqus 执行多轮 <b>建模 → 求解 → 灵敏度决策 → 减重迭代</b>，自动找到满足全部工程约束的最轻结构并生成 3D 应力场！</p>
+        </div>
+      </div>
+
+      <div class="grid-opt">
+        <div class="card">
+          <div class="card-head"><h3>① 设定工程目标与约束红线</h3></div>
+          <div class="form-grid">
+            <label>梁跨度 L (mm) <input type="number" id="opt-L" class="input-full" value="100" /></label>
+            <label>设计载荷 P (N) <input type="number" id="opt-load" class="input-full" value="500" /></label>
+            <label>最大许用 Mises 应力 σ_allow (MPa) <input type="number" id="opt-mises" class="input-full" value="180" /></label>
+            <label>最大许用尖端挠度 δ_allow (mm) <input type="number" id="opt-defl" class="input-full" step="0.1" value="0.8" /></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <label>初始宽度 W₀ (mm) <input type="number" id="opt-w0" class="input-full" value="18" /></label>
+              <label>初始高度 H₀ (mm) <input type="number" id="opt-h0" class="input-full" value="18" /></label>
+            </div>
+            <label>自主真机迭代轮数
+              <select id="opt-iters" class="select-full">
+                <option value="3" selected>3 轮真机 Abaqus 闭环优化（约 85 秒）</option>
+                <option value="4">4 轮真机 Abaqus 精细寻优（约 115 秒）</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn-emerald full-btn" id="btn-run-opt" style="margin-top:14px">🚀 启动真机 Abaqus 自主减重优化</button>
+          <div id="opt-status-note" style="font-size:12px;color:#94a3b8;margin-top:8px;line-height:1.5">
+            每轮均为真实 Abaqus 2021 C3D20R 求解，绝无代理模型造假。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>② 自主迭代轨迹与帕累托减重成果</h3>
+            <div style="display:flex;gap:8px">
+              <button class="qchip" id="btn-opt-view-3d" style="display:none;border-color:#38bdf8;color:#38bdf8">🔥 在 3D 视口查看最优应力场</button>
+              <button class="qchip" id="btn-opt-dl-3d" style="display:none;border-color:#22c55e;color:#86efac">🌐 下载最优结构 3D HTML</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip" id="opt-kpis">
+            <div class="metric-card"><div class="m-label">初始基准重量</div><div class="m-value" id="o-base-mass">—</div><div class="m-sub">钢材 ρ = 7.85 g/cm³</div></div>
+            <div class="metric-card"><div class="m-label">最优轻量重量</div><div class="m-value ok" id="o-best-mass">—</div><div class="m-sub" id="o-saved-pct">点击左侧启动自主寻优</div></div>
+            <div class="metric-card"><div class="m-label">最优截面 (W × H)</div><div class="m-value" id="o-best-sec">—</div><div class="m-sub" id="o-wall">真实 Abaqus 多轮实测</div></div>
+            <div class="metric-card"><div class="m-label">应力 / 挠度利用率</div><div class="m-value" id="o-util">—</div><div class="m-sub">目标：全部 ≤ 100% 且留安全裕度</div></div>
+          </div>
+
+          <div class="svg-chart-wrap" id="opt-chart" style="margin-bottom:14px">
+            <span style="color:#94a3b8;font-size:13px">启动后实时绘制每轮重量 (g) 与约束利用率演进曲线</span>
+          </div>
+
+          <div id="opt-table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 3: SILENT-FAILURE GUARD ══════════════════════════════════ -->
+    <section class="panel" id="tab-guard">
+      <div class="hero-strip">
+        <div>
+          <h1>静默算错防火墙 <span class="tag-amber">Silent-Failure Guard · 全网独家</span></h1>
+          <p>Abaqus 最可怕的不是报错，而是显示 <code>COMPLETED</code> 却给了你差 1000 倍的错数。粘贴任意 AI 生成的 <code>.py / .inp / .msg</code>，10 毫秒扫出 7 大静默陷阱。</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-secondary" id="btn-guard-sample">🧪 加载 4 重陷阱 AI 翻车脚本</button>
+          <select id="guard-release" class="select-sm">
+            <option value="2021">目标版本：Abaqus 2021–2023 (Py 2.7)</option>
+            <option value="2024">目标版本：Abaqus 2024–2026 (Py 3.10)</option>
+          </select>
+          <button class="btn-primary" id="btn-guard-run">🛡️ 立即体检</button>
+          <button class="btn-emerald" id="btn-guard-autofix">✨ 一键自动修复 (0→100分)</button>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-head">
+            <h3>待检脚本 / INP / 日志源码</h3>
+            <input type="text" id="guard-filename" class="input-sm" value="ai_generated_beam.py" />
+          </div>
+          <textarea id="guard-editor" class="code-editor" spellcheck="false" placeholder="粘贴 Abaqus Python 脚本、.inp 输入文件或 .msg 日志..."></textarea>
+        </div>
+
+        <div class="card">
+          <div class="score-header">
+            <div class="score-ring" id="guard-score-ring">
+              <span id="guard-score-num">—</span>
+              <small>健康分</small>
+            </div>
+            <div>
+              <div class="score-verdict" id="guard-verdict">等待扫描</div>
+              <div class="score-meta" id="guard-meta">覆盖：Py2.7 语法断层 · 几何静默选空 · 单位制差 1000 倍 · C3D8R 沙漏 · 漏赋截面 · 缺密度 · 跳过塑性修正</div>
+            </div>
+          </div>
+          <div id="guard-autofix-banner" class="heal-result-banner" style="display:none;margin-bottom:12px"></div>
+          <div id="guard-issues" class="findings-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 4: AI PARAMETRIC MODELING & 3D VIEWPORT ══════════════════ -->
+    <section class="panel" id="tab-model">
+      <div class="grid-model">
+        <div class="card model-side">
+          <div class="card-head">
+            <h3>参数滑块（实时驱动 3D + Spec）</h3>
+          </div>
+          <div class="slider-group">
+            <label>模型类型
+              <select id="m-type" class="select-full">
+                <option value="cantilever">3D 悬臂梁 (C3D20R)</option>
+                <option value="plate_hole">开孔板单轴拉伸 (CPS4)</option>
+              </select>
+            </label>
+            <label>梁长 L (mm): <b id="val-L">100</b>
+              <input type="range" id="sl-L" min="50" max="300" step="10" value="100" />
+            </label>
+            <label>截面宽 W (mm): <b id="val-W">10</b>
+              <input type="range" id="sl-W" min="5" max="40" step="1" value="10" />
+            </label>
+            <label>截面高 H (mm): <b id="val-H">10</b>
+              <input type="range" id="sl-H" min="5" max="40" step="1" value="10" />
+            </label>
+            <label>加载力 / 应力: <b id="val-load">1 N</b>
+              <input type="range" id="sl-load" min="1" max="200" step="1" value="1" />
+            </label>
+            <label>网格种子 (mm): <b id="val-seed">5.0</b>
+              <input type="range" id="sl-seed" min="1" max="10" step="0.5" value="5" />
+            </label>
+          </div>
+
+          <div class="theory-box" id="model-theory-box">
+            <div class="tb-title">📐 实时理论解析解参考（未求解先知量级）</div>
+            <div id="model-theory-text">Euler-Bernoulli 理论挠度：-1.9048e-3 mm</div>
+          </div>
+
+          <button class="btn-emerald full-btn" id="btn-model-solve">▶ 提交本地真机 Abaqus 求解</button>
+          <div id="model-solve-result" class="solve-box" style="display:none"></div>
+        </div>
+
+        <div class="card viewport-hero">
+          <div class="card-head" style="flex-wrap:wrap">
+            <h3>实时 3D 视口（参数化建模 + 任意 .inp 真网格预览）</h3>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <button class="qchip" id="btn-load-inp-sample">🧩 加载真实轴承座装配 (.inp)</button>
+              <label class="qchip" for="inp-file-input" style="cursor:pointer">📂 上传任意 .inp 3D 预览</label>
+              <input type="file" id="inp-file-input" accept=".inp" hidden />
+              <button class="qchip" id="btn-inp-syntaxcheck" style="display:none;border-color:#22c55e;color:#86efac">⚡ 1秒 syntaxcheck</button>
+              <span class="chip" id="vp-dim-badge">100 × 10 × 10 mm · C3D20R</span>
+            </div>
+          </div>
+          <div id="studio-3d-canvas"></div>
+          <div id="inp-syntax-banner" class="heal-result-banner" style="display:none;margin-bottom:10px"></div>
+          <div class="spec-drawer">
+            <div class="card-head">
+              <h3>生成的声明式 spec.yaml（自动防空断言）</h3>
+              <span class="chip" id="model-plan-mode">智能本地解析</span>
+            </div>
+            <pre id="model-spec-pre" class="spec-pre"></pre>
+          </div>
+        </div>
+
+        <div class="card model-chat">
+          <div class="card-head">
+            <h3>中文自然语言改模（支持多轮增量修改）</h3>
+          </div>
+          <div class="chat-feed" id="model-chat-feed">
+            <div class="chat-msg ai">
+              试试直接对我说：<b>“把载荷改成 20N，网格加密到 2mm”</b> 或 <b>“悬臂梁 200x20x15 mm，向下 50N”</b>，我会实时重算理论解、刷新 3D 视口并展示最小 Diff！
+            </div>
+          </div>
+          <div class="quick-chips">
+            <button class="qchip" data-prompt="把载荷改成 20N，网格加密到 2mm，其他不要动">改 20N + 网格 2mm</button>
+            <button class="qchip" data-prompt="悬臂梁 200x20x15 mm，向下 50N 载荷，网格 4mm">200×20×15 梁 50N</button>
+            <button class="qchip" data-prompt="切换开孔板拉伸 120 MPa，网格 3mm">开孔板 120 MPa</button>
+          </div>
+          <div class="chat-compose">
+            <input type="text" id="model-chat-input" placeholder="输入中文指令修改尺寸、载荷、网格或切换模型..." />
+            <button class="btn-primary" id="btn-model-send">发送</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ MODAL: UNIVERSAL LLM API SETTINGS ════════════════════════════ -->
+  <div class="modal-backdrop" id="modal-llm" style="display:none">
+    <div class="modal-card">
+      <div class="card-head">
+        <h3>⚙️ 通用 LLM 接口配置（DeepSeek / OpenAI / Qwen / Ollama）</h3>
+        <button class="ghost-btn close-modal">✕</button>
+      </div>
+      <p class="modal-desc">密钥仅保存在本机浏览器 <code>localStorage</code>，绝不写入仓库或上传第三方。不填 Key 时默认使用离线智能参数解析引擎。</p>
+      <div class="form-grid">
+        <label>推理模式
+          <select id="llm-mode" class="select-full">
+            <option value="smart_local">智能本地解析（零 Key · 秒级响应）</option>
+            <option value="openai_compatible">外部 OpenAI-Compatible API（DeepSeek / GPT / Qwen / Ollama）</option>
+          </select>
+        </label>
+        <label>预设快捷填入
+          <div class="preset-row">
+            <button class="qchip llm-preset" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+            <button class="qchip llm-preset" data-url="https://api.openai.com/v1" data-model="gpt-4o">OpenAI</button>
+            <button class="qchip llm-preset" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1" data-model="qwen-plus">通义千问</button>
+            <button class="qchip llm-preset" data-url="http://127.0.0.1:11434/v1" data-model="qwen2.5-coder:14b">本地 Ollama</button>
+          </div>
+        </label>
+        <label>Base URL <input type="text" id="llm-base-url" class="input-full" placeholder="https://api.deepseek.com/v1" /></label>
+        <label>Model <input type="text" id="llm-model" class="input-full" placeholder="deepseek-chat" /></label>
+        <label>API Key <input type="password" id="llm-api-key" class="input-full" placeholder="sk-...（仅存本地浏览器）" /></label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary" id="btn-save-llm">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: MCP SERVER 1-CLICK CONFIG ═════════════════════════════ -->
+  <div class="modal-backdrop" id="modal-mcp" style="display:none">
+    <div class="modal-card">
+      <div class="card-head">
+        <h3>🔌 一键接入 Cursor / Claude Code / Codex (MCP Server)</h3>
+        <button class="ghost-btn close-modal">✕</button>
+      </div>
+      <p class="modal-desc">把下面配置粘进 <code>.cursor/mcp.json</code> 或 Claude Desktop 配置，你的 AI 编程助手就能直接调用本机 Abaqus STEP 自动仿真、多轮自愈、静默算错防火墙与 ODB 提数！</p>
+      <pre id="mcp-json-pre" class="spec-pre" style="max-height:220px"></pre>
+      <div class="mcp-tools-list" id="mcp-tools-list"></div>
+      <div class="modal-foot">
+        <button class="btn-primary" id="btn-copy-mcp">📋 复制 MCP 配置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/studio.js"></script>
+</body>
+</html>

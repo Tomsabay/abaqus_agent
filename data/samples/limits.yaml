@@ -1,0 +1,26 @@
+limits:
+  MISES_HOLE_EDGE:
+    label: "孔边最大 Von Mises 应力"
+    value: 235.0
+    unit: "MPa"
+    direction: "max"
+    source: "GB/T 700 Q235 屈服强度"
+  U_X_MAX:
+    label: "最大拉伸位移"
+    value: 0.1
+    unit: "mm"
+    direction: "max"
+    source: "装配变形控制限值"
+  MISES_MAX:
+    label: "最大 Von Mises 应力"
+    value: 235.0
+    unit: "MPa"
+    direction: "max"
+    source: "GB/T 700 Q235 屈服强度"
+  U_TIP_Y:
+    label: "悬臂端最大挠度"
+    value: 1.0
+    unit: "mm"
+    direction: "max"
+    absolute: true
+    source: "刚度限值 L/100"

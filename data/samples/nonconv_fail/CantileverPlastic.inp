@@ -1,0 +1,32 @@
+*Heading
+** Public sanitized elastic-plastic cantilever force-control overload sample (Q235 steel)
+*Part, name=Part-1
+*Node
+1, 0., 0., 0.
+2, 100., 0., 0.
+3, 100., 10., 0.
+4, 0., 10., 0.
+*Element, type=C3D20R
+1, 1, 2, 3, 4, 1, 2, 3, 4
+*Nset, nset=FIXED_END
+1, 4
+*Nset, nset=TIP_NODES
+2, 3
+*End Part
+*Assembly, name=Assembly
+*Instance, name=Part-1-1, part=Part-1
+*End Instance
+*End Assembly
+*Material, name=Q235_Steel
+*Elastic
+210000., 0.3
+*Plastic
+235., 0.
+*Boundary
+Part-1-1.FIXED_END, ENCASTRE
+*Step, name=LoadStep, nlgeom=YES, inc=100
+*Static
+0.1, 1.0, 1e-05, 0.1
+*Cload
+Part-1-1.TIP_NODES, 2, -5000.
+*End Step

@@ -143,10 +143,12 @@ if FRONTEND_DIR.exists():
 # Path (COPILOT_SESSION_FILE) here would leave the routes reading the old one.
 from copilot.routes import COPILOT_SESSIONS  # noqa: E402,F401
 from copilot.routes import router as copilot_router  # noqa: E402
+from studio.routes import router as studio_router  # noqa: E402
 from workbench.routes import configure as configure_workbench  # noqa: E402
 from workbench.routes import router as workbench_router  # noqa: E402
 
 configure_workbench(RUNS)
+app.include_router(studio_router)
 app.include_router(workbench_router)
 app.include_router(copilot_router)
 

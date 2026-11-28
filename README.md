@@ -5,60 +5,73 @@
 [![CI](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
 [![Commercial licence](https://img.shields.io/badge/commercial%20licence-available-FF6B2B)](LICENSING.md)
+[![MCP Ready](https://img.shields.io/badge/MCP-Cursor%20%7C%20Claude%20Code-0ea5e9)](#connect-to-cursor--claude-code-mcp-server)
+[![Live Playground](https://img.shields.io/badge/▶_Live_3D_Playground-No_Install_Required-22c55e)](https://tomsabay.github.io/abaqus_agent/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 
-**Local Simulation QA & Regression Framework for Abaqus FEA.**
+### **"FSD for FEA": Arbitrary `.step` CAD Auto-Simulation, Interactive 3D ODB Stress HTML, Multi-Round Non-Convergence Self-Healer, Autonomous Weight Optimization & MCP Server for Abaqus**
 
-Turn Abaqus runs into reproducible experiment capsules:
+> **Drop any `.step` CAD part from SolidWorks/UG/CATIA + one sentence → get a real local Abaqus C3D10 solve, Safety Factor verdict, standalone zero-Abaqus interactive 3D stress `.html`, and Word `.docx` report in 30 seconds.**
+> Or [**try the Zero-Install Live 3D Playground right in your browser**](https://tomsabay.github.io/abaqus_agent/) (rotate real Abaqus 3D stress contours, drop your own `.inp` locally, and auto-fix silent-failure traps with zero Python/Abaqus installed). **100% local BYOL.**
 
-```text
-.inp / spec -> syntaxcheck -> solver -> ODB KPI -> physics contracts -> diff report
-```
+![Abaqus Agent Studio v3.0 — FSD for FEA: STEP Auto-Simulation, 3D Stress Field & Multi-Round Self-Healer](docs/assets/studio_v1_showcase.gif)
 
-Abaqus Agent runs in your own Abaqus-licensed environment. The core is deterministic and auditable; LLMs, MCP clients, Codex, Claude Code, or the web UI are optional frontends.
+---
 
-## See It In 60 Seconds — CAE Copilot Workspace
-
-A Cursor-style workspace for Abaqus/CAE: describe the model in plain language — the
-Copilot's scenario library is cantilever, simply-supported three-point bend,
-plate-with-hole tension and cantilever modal analysis, which is its list and not the
-engine's; see [the model layer](#the-model-layer--generic-dispatch-and-a-truth-layer-under-it)
-for what the spec dialect underneath can build —
-review the generated action plan, execute it inside CAE through the plugin bridge, and
-watch the model tree, viewport snapshots, and errors stream back live. When an action
-fails, a plain-language diagnosis explains what happened (15 CAE failure patterns) and one
-click asks the Copilot for a repaired plan; failed solves additionally get an automatic
-Solver Doctor pass over the job's .msg/.sta/.dat logs (30+ known patterns). Every scenario
-is theory-checked on a real solver with the coarse demo meshes: cantilever tip vs PL^3/3EI,
-simply-supported midspan vs PL^3/48EI (both ~1.3x, the same systematic mesh softness),
-plate-with-hole Kt 2.7 vs Howland's 3.1, first modal frequency within 14% of the
-Euler-Bernoulli solution, plus the solver-failure diagnosis chain.
-
-Those four are the first five of 41 gates. `python
-scripts/run_all_real_checks.py` runs every one of them and prints a single
-verdict; it needs Abaqus for the solver gates and a browser for the UI ones, and
-takes upwards of an hour.
-
-![CAE Copilot workspace replaying a real Abaqus session](docs/assets/copilot_workspace_replay.png)
-
-**No Abaqus needed to watch the demo.** The repo ships a recorded real Abaqus 2021 session
-(`evidence/copilot_replay/replay.json` — real failure, real fix, real KPIs):
+## Try Studio v3.0 in 30 Seconds (Or Double-Click `launch_studio.bat`)
 
 ```bash
-pip install -e ".[dev]"
-python server.py
-# open http://127.0.0.1:8000/copilot -> ▶ 播放真实录像
+git clone https://github.com/Tomsabay/abaqus_agent.git
+cd abaqus_agent
+pip install -e ".[dev,report,mcp]"
+python server.py   # or double-click launch_studio.bat / ./launch_studio.sh
+# Open http://127.0.0.1:8000/studio
 ```
 
-The replay shows the full loop: plan cards typing out, action chips flipping, the model tree
-growing, real viewport PNGs, a genuine stale-lock failure with its diagnosis card, the
-one-click fix, and the final KPIs (max displacement 0.1286 mm, max Mises 9.58 MPa).
-On a machine with Abaqus, `python scripts/record_copilot_replay.py` re-records it live.
+### What You Get Out of the Box in **Abaqus Agent Studio v3.0 · FSD** (`/studio`)
 
-[`http://127.0.0.1:8000`](http://127.0.0.1:8000) opens the **workbench** — the
-product itself: describe a model in natural language, review the generated
-`spec.yaml` diff, accept it, watch the stages run, and read the KPIs and the 3D
-preview. The Copilot replay page above lives at `/copilot`.
+| Mode | What It Does | Real Abaqus 2021 Proof |
+|---|---|---|
+| **🎯 Arbitrary `.step` CAD → Full Self-Driving FEA** | Upload **any `.step/.stp` part** + one sentence (e.g. `"Fix left, 3.5 kN down on right, 6061-T6 Al, SF≥1.5"`) → auto-imports into Abaqus CAE, selects faces, meshes `C3D10`, solves, checks Safety Factor, exports **3D Stress HTML + Word `.docx`** | Real AP214 L-Bracket (`100×80×50 mm`, 2 bores + fillet): `Q235 2.5kN` (`26.05s`, `124.9 MPa`, `SF=1.88 PASS`) & `6061-T6 3.5kN` (`31.89s`, `175.69 MPa`, `1.079 mm`, `SF=1.57 PASS`, `37.7 KB .docx`) |
+| **🔥 Interactive 3D Stress Field & Zero-Abaqus 3D HTML** | Renders real ODB per-node Mises stress & displacement in Three.js WebGL (deformation slider, animation, Light/Dark report mode, PNG snapshot) → **1-click standalone `.html`** anyone can rotate in Chrome without Abaqus! | Real 3-part **BearingBlock** 4-step contact ODB + **L-Bracket STEP FSD** + **PlateWithHole** + drop any local `.odb` + Word/Excel reports |
+| **⚡ Universal Multi-Round Non-Convergence Self-Healer** | Drag `.msg / .sta / .dat / .inp` for `<25ms` root-cause diagnosis & patch, OR run **autonomous multi-round escalation** (`*Cload→*Boundary` → `*Static, stabilize` → `*Controls, IA=15`) until `COMPLETED` | Nonlinear slender strip buckling (`>13× Pcr`): **Round 0 FAILED** (`StepTime=0`) → **Round 1** (`StepTime=0.2`) → **Round 2 AUTO-HEALED** (`33 incs`, `StepTime=1.0 COMPLETED`) |
+| **🚀 Autonomous Design Optimization & `.inp` Sweep** | Multi-iteration real Abaqus `build → solve → ODB KPI → physics sensitivity update` for minimum-weight Pareto design + auto-detected parameter sweeps on any `.inp` | `500 N / ≤180 MPa / ≤0.8 mm` (3 real `C3D20R` solves in `85.35s`): `254.34 g → 106.44 g` (**`-58.2%` mass saved**, `91.8%` stress & `42.4%` deflection util PASS) |
+| **🛡️ Silent-Failure Guard + 1-Click Auto-Fix** | Paste any AI-generated `.py / .inp / .msg` → **7-trap firewall** + **1-click Auto-Fix (`0 → 100`)** before wasting solver tokens | Auto-fixes Py2.7 f-strings/pathlib/type-hints, `E=210→210000`, `C3D8R→C3D20R`, and injects `assert len(...) > 0` |
+| **🌐 Zero-Install Live Playground (`docs/index.html`)** | Pure client-side Three.js + JS `.inp` parser + `.sta` Doctor + Guard Auto-Fix hosted on GitHub Pages — **zero Python, zero Abaqus, zero upload** | `1.07 MB` single HTML (`0` JS errors): instant 3D L-Bracket & BearingBlock stress + local browser `.inp` 3D viewer |
+
+| 🎯 Arbitrary `.step` CAD → 30s Real Abaqus FSD | 🌐 Zero-Install Live 3D Playground (GitHub Pages) |
+|---|---|
+| ![Studio v3.0 STEP FSD](docs/assets/studio_v3_step_fsd.png) | ![Studio v3.0 Live Playground](docs/assets/studio_v3_playground.png) |
+
+| ⚡ 3-Round Nonlinear Buckling Auto-Healer (`0 → 1.0`) | 🚀 Autonomous Weight Optimization (`-58.2%` Mass) |
+|---|---|
+| ![Studio v3.0 Universal Healer](docs/assets/studio_v3_universal_heal.png) | ![Studio v2.0 Autonomous Opt](docs/assets/studio_v2_autonomous_opt.png) |
+
+---
+
+## Connect to Cursor / Claude Code (MCP Server)
+
+Drop this into `.cursor/mcp.json` or Claude Desktop config to give your AI coding agent native Abaqus superpowers (`run_autonomous_design_optimization_tool`, `audit_silent_failures_tool`, `autofix_silent_failures_tool`, `analyze_nonconvergence_and_patch_tool`, `diagnose_solver_logs_tool`, `start_run`, `check_contracts_tool`, `run_simulation_diff_tool`):
+
+```json
+{
+  "mcpServers": {
+    "abaqus-agent": {
+      "command": "python",
+      "args": ["/path/to/abaqus_agent/mcp_server.py"]
+    }
+  }
+}
+```
+
+---
+
+## Legacy Pages & Verification Gates
+
+- `/studio` — **Flagship Studio v2.0** (recommended entry: Interactive 3D Stress Field & Standalone 3D HTML, Autonomous Design Optimization, Auto-Healer, Silent-Failure Guard + Auto-Fix, Any-`.inp` 3D Mesh, MCP config).
+- `/workbench` — YAML-first iterative spec diff workbench.
+- `/copilot` — Recorded CAE plugin replay showcase (`▶ 播放真实录像`).
+- `python scripts/run_all_real_checks.py` — 41 real-solver & browser verification gates.
 
 ## Why This Exists
 
@@ -421,7 +434,6 @@ Public specs currently cover:
 | `plate_hole` | 2D plane-stress plate | Standard | `MISES_HOLE_EDGE`, `U_X_MAX`, `SCF` |
 | `modal` | Fixed beam modal | Standard / Lanczos | `freq_1`, `freq_2`, `freq_3` |
 | `explicit_impact` | Dynamic compression | Explicit | `RF_Z_MAX`, `U_Z_MIN` |
-| `blast_plate` | Protective blast plate demo | Explicit | `U_MAX_DEFLECTION`, `PEEQ_MAX`, `ALLPD_MAX` |
 
 And in the v2 dialect, where the model is built from dispatched Abaqus calls
 rather than from a geometry type:

@@ -1,0 +1,7 @@
+{
+  "model_name": "PlateWithHole",
+  "kpis": {
+    "MISES_HOLE_EDGE": 295.57,
+    "U_X_MAX": 0.048
+  }
+}

@@ -1,0 +1,20 @@
+Abaqus/Standard 2021                                  DATE 28-Nov-2026
+SUMMARY OF JOB INFORMATION:
+ MONITOR NODE: 2  DOF: 2
+ STEP  INC ATT SEVERE EQUIL TOTAL  TOTAL      STEP       INC OF       DOF    IF
+               DISCON ITERS ITERS  TIME/    TIME/LPF    TIME/LPF    MONITOR RIKS
+               ITERS               FREQ
+   1     1   1     0     2     2  0.100     0.100      0.1000      -0.42
+   1     2   1U    0     6     6  0.100     0.100      0.1000      -0.42
+   1     2   2U    0     6     6  0.100     0.100      0.0250      -0.42
+   1     2   3     0     4     4  0.125     0.125      0.0250      -0.61
+   1     3   1U    0     6     6  0.125     0.125      0.0250      -0.61
+   1     3   2U    0     6     6  0.125     0.125      0.00625     -0.61
+   1     3   3     0     5     5  0.131     0.131      0.00625     -0.78
+   1     4   1U    0     6     6  0.131     0.131      0.00625     -0.78
+   1     4   2U    0     6     6  0.131     0.131      0.00156     -0.78
+   1     4   3U    0     6     6  0.131     0.131      0.00039     -0.78
+   1     4   4U    0     6     6  0.131     0.131      0.000097    -0.78
+   1     4   5U    0     6     6  0.131     0.131      0.000024    -0.78
+   1     4   6U    0     6     6  0.131     0.131      0.000006    -0.78
+ THE ANALYSIS HAS NOT BEEN COMPLETED

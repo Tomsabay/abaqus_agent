@@ -5,39 +5,72 @@
 [![CI](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
 [![Commercial licence](https://img.shields.io/badge/commercial%20licence-available-FF6B2B)](LICENSING.md)
+[![MCP Ready](https://img.shields.io/badge/MCP-Cursor%20%7C%20Claude%20Code-0ea5e9)](#一键接入-cursor--claude-codemcp-server)
+[![在线试玩](https://img.shields.io/badge/▶_免安装在线_3D_实验室-立即体验-22c55e)](https://tomsabay.github.io/abaqus_agent/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 
-**Abaqus 有限元的本地仿真质检与回归框架。**
+### **Abaqus 自动驾驶（FSD for FEA）：任意 `.step` 零件自动仿真 · 交互式 3D 应力 HTML · 通用多轮不收敛自愈 · 自主减重优化 · 静默算错防火墙 · MCP Server**
 
-把每一次 Abaqus 运行变成可复现的实验胶囊：
+> **丢进 SolidWorks / UG / CATIA 导出的任意 `.step` 零件 + 一句话工况 → 30 秒自动完成本地 Abaqus `C3D10` 网格求解、安全系数校核、免装 Abaqus 交互式 3D 应力 `.html` 与 Word 计算书！**
+> 没装 Python / Abaqus？[**点此直接进入纯前端免安装 3D 实验室**](https://tomsabay.github.io/abaqus_agent/)（浏览器直接旋转真机 3D 应力场、本地拖入 `.inp` 看 3D 网格、体验静默算错 0→100 修复）。**100% 本地正版运行（BYOL 合规）**。
 
-```text
-.inp / spec -> syntaxcheck -> solver -> ODB KPI -> physics contracts -> diff report
-```
+![Abaqus Agent Studio v3.0 FSD 实机演示](docs/assets/studio_v1_showcase.gif)
 
-Abaqus Agent 跑在你自己的 Abaqus 授权环境里。内核是确定性的、可审计的；LLM、MCP 客户端、Codex、Claude Code、网页界面都只是可选前端。
+---
 
-## 60 秒看明白 —— CAE Copilot 工作台
-
-一个 Cursor 风格的 Abaqus/CAE 工作台：用自然语言描述模型（悬臂梁、简支梁三点弯、带孔板拉伸、悬臂梁模态分析），检查生成的动作计划，通过插件桥在 CAE 里执行，模型树、视口截图和报错实时回传。动作失败时给出大白话的报错诊断（15 类 CAE 失败模式），一键让 Copilot 出修复后的计划；求解失败还会自动对作业的 .msg/.sta/.dat 日志跑一遍 Solver Doctor（30+ 已知模式）。每个场景都在真实求解器上用粗网格 demo 做过理论校核：悬臂梁端部位移对 PL^3/3EI、简支梁跨中位移对 PL^3/48EI（都是约 1.3 倍，同一个系统性的网格偏软），带孔板 Kt 2.7 对 Howland 解 3.1，一阶模态频率与 Euler-Bernoulli 解相差 14% 以内，再加上求解失败的诊断链路。
-
-上面这些只是 41 道门禁里的前五道。`python scripts/run_all_real_checks.py` 一条命令全跑完并给出**一个**结论；求解类门禁要 Abaqus，界面类门禁要浏览器，整轮一个多小时。
-
-![CAE Copilot 工作台回放一段真实 Abaqus 会话](docs/assets/copilot_workspace_replay.png)
-
-**看这段 demo 不需要 Abaqus。** 仓库自带一段录好的真实 Abaqus 2021 会话（`evidence/copilot_replay/replay.json` —— 真实的失败、真实的修复、真实的 KPI）：
+## 30 秒开箱体验 Studio v3.0（Windows 支持双击 `launch_studio.bat` 一键启动！）
 
 ```bash
-pip install -e ".[dev]"
-python server.py
-# open http://127.0.0.1:8000/copilot -> ▶ 播放真实录像
+git clone https://github.com/Tomsabay/abaqus_agent.git
+cd abaqus_agent
+pip install -e ".[dev,report,mcp]"
+python server.py   # 或直接双击 launch_studio.bat / 运行 ./launch_studio.sh
+# 浏览器打开 http://127.0.0.1:8000/studio
 ```
 
-回放走完整个闭环：计划卡片逐字打出、动作状态翻转、模型树生长、真实视口 PNG、一次真实的 stale-lock 失败连同它的诊断卡片、一键修复，以及最终 KPI（最大位移 0.1286 mm，最大 Mises 应力 9.58 MPa）。在装了 Abaqus 的机器上，`python scripts/record_copilot_replay.py` 可以重新实录一遍。
+### **Abaqus Agent Studio v3.0 · FSD**（`/studio`）六大硬核工作流
 
-[`http://127.0.0.1:8000`](http://127.0.0.1:8000) 打开的就是 **workbench**——产品
-本体：用自然语言描述模型、审核生成的 `spec.yaml` diff、接受后看各阶段跑、读 KPI
-和 3D 预览。上面那页 Copilot 回放在 `/copilot`。
+| 模块 | 解决的真实痛点 | 真机 Abaqus 2021 实测证据 |
+|---|---|---|
+| **🎯 任意 `.step` 零件全自动仿真 (FSD)** | 上传**任意 `.step/.stp` 工业零件** + 一句话工况（如“左侧固定，右端 3.5kN 向下，6061 铝，安全系数 1.5”）→ 全自动导入 CAE、选面、划分 `C3D10` 四面体网格、求解并直出 **3D HTML + Word 计算书** | 实测工业带孔圆角 L 型支架（`100×80×50 mm`）：Q235 钢 `2.5kN`（`26.05s`，`124.9 MPa`，`SF=1.88 PASS`）；6061 铝 `3.5kN`（`31.89s`，`175.69 MPa`，`1.079 mm`，`SF=1.57 PASS`，`37.7 KB .docx`） |
+| **🔥 交互式 3D 应力场 & 零 Abaqus 单文件 HTML** | 真实 ODB 逐节点 Mises 应力与位移直接映射 Three.js WebGL（白底报告模式、实时变形动画、高清截图）→ **一键导出免装 Abaqus 独立 `.html`** | 支持 3 部件工业轴承座接触 ODB、STEP 支架 FSD、开孔板、悬臂梁及**上传任意本地 `.odb`**，同步一键出 Word/Excel 计算书 |
+| **⚡ 通用多轮不收敛自愈引擎** | 拖入 `.msg / .sta / .dat / .inp` 毫秒级根因诊断 + 最小补丁，或启动**通用多轮物理升级自愈**（位移控 → `*Static, stabilize` → `*Controls, IA=15`）直至 `COMPLETED` | 几何非线性细长压杆屈曲（`>13× Pcr`）：**Round 0 发散**（`StepTime=0`）→ **Round 1**（`0.20`）→ **Round 2 自愈 `COMPLETED`**（33 增量 `StepTime=1.0`） |
+| **🚀 自主结构减重优化 & 任意 `.inp` 扫参** | 给定应力与挠度红线，多轮真机 `C3D20R` 物理灵敏度减重闭环；并支持自动识别任意 `.inp` 弹性模量/壳厚/载荷做真实多点扫参 | 实测 `500 N / ≤180 MPa / ≤0.8 mm` 3 轮真机闭环（`85.35s`）：`254.34 g → 106.44 g`（**成功减重 -58.2%**，`91.8%` 应力 / `42.4%` 挠度全部 PASS） |
+| **🛡️ 静默算错防火墙 + 一键自动修复** | 粘贴任意 AI 生成的 `.py / .inp / .msg` → **7 大陷阱毫秒体检 + 一键修到 100 分**，拦截 `COMPLETED` 错数 | 自动转 Py2.7 语法、修 `E=210→210000`、升 `C3D20R`、自动给 `getByBoundingBox` 注入防空断言 |
+| **🌐 免安装纯前端 Live Playground** | `docs/index.html` 直接托管 GitHub Pages，访客无需装 Python/Abaqus 即可 3D 旋转应力场、本地拖入 `.inp` 预览网格、体验防火墙 | `1.07 MB` 零依赖单页（`0` JS 报错）：涉密模型纯浏览器解析绝不上传 |
+
+| 🎯 任意 `.step` CAD → 30 秒真机全自动仿真 | 🌐 免安装纯前端 3D 实验室（GitHub Pages） |
+|---|---|
+| ![Studio v3.0 STEP FSD](docs/assets/studio_v3_step_fsd.png) | ![Studio v3.0 Live Playground](docs/assets/studio_v3_playground.png) |
+
+| ⚡ 3 轮非线性屈曲多轮真机自愈（0 → 1.0） | 🚀 自主多轮真机减重优化闭环（-58.2%） |
+|---|---|
+| ![Studio v3.0 Universal Healer](docs/assets/studio_v3_universal_heal.png) | ![Studio v2.0 Autonomous Opt](docs/assets/studio_v2_autonomous_opt.png) |
+
+---
+
+## 一键接入 Cursor / Claude Code（MCP Server）
+
+把以下配置加入 `.cursor/mcp.json` 或 Claude Desktop，你的 AI 编程助手即可直接调用本机 Abaqus 求解器、静默算错防火墙与不收敛自动补丁引擎：
+
+```json
+{
+  "mcpServers": {
+    "abaqus-agent": {
+      "command": "python",
+      "args": ["/path/to/abaqus_agent/mcp_server.py"]
+    }
+  }
+}
+```
+
+---
+
+## 入口说明
+
+- `/studio` — **新一代 Studio v2.0（推荐主页）**：3D 应力场与单文件 HTML 报告 · 自主减重优化闭环 · 不收敛急救 · 静默算错防火墙 · 任意 `.inp` 3D 预览 · MCP 配置。
+- `/workbench` — YAML Spec Diff 迭代工作台。
+- `/copilot` — CAE 插件真实录像回放页（`▶ 播放真实录像`）。
 
 ## 为什么做这个
 
@@ -386,7 +419,6 @@ features/           可选分析模块：耦合、自适应、参数化、
 | `plate_hole` | 二维平面应力板 | Standard | `MISES_HOLE_EDGE`、`U_X_MAX`、`SCF` |
 | `modal` | 固支梁模态 | Standard / Lanczos | `freq_1`、`freq_2`、`freq_3` |
 | `explicit_impact` | 动态压缩 | Explicit | `RF_Z_MAX`、`U_Z_MIN` |
-| `blast_plate` | 防护爆炸板 demo | Explicit | `U_MAX_DEFLECTION`、`PEEQ_MAX`、`ALLPD_MAX` |
 
 以及 v2 方言下的算例——模型不是从 geometry 类型挑出来的，是一句句派发出来的：
 
