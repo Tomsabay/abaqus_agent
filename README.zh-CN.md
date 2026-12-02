@@ -5,6 +5,7 @@
 [![CI](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
 [![Commercial licence](https://img.shields.io/badge/commercial%20licence-available-FF6B2B)](LICENSING.md)
+[![急单排障与部署](https://img.shields.io/badge/%E6%80%A5%E5%8D%95%E6%8E%92%E9%9A%9C_%2F_1v1%E9%83%A8%E7%BD%B2-%C2%A5199%E8%B5%B7-10b981)](#急单排障--1v1-部署--试验曲线对标明码标价)
 [![MCP Ready](https://img.shields.io/badge/MCP-Cursor%20%7C%20Claude%20Code-0ea5e9)](#一键接入-cursor--claude-codemcp-server)
 [![在线试玩](https://img.shields.io/badge/▶_免安装在线_3D_实验室-立即体验-22c55e)](https://tomsabay.github.io/abaqus_agent/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
@@ -63,6 +64,21 @@ python server.py   # 或直接双击 launch_studio.bat / 运行 ./launch_studio.
   }
 }
 ```
+
+---
+
+## 急单排障 / 1v1 部署 / 试验曲线对标（明码标价）
+
+本仓库在 AGPL-3.0 下**免费自用与商用**（公司内部跑仿真、科研写论文均无需付费授权）。如果你赶进度，需要作者直接帮你把卡死模型调通、把 Abaqus 2020–2025（含 Py2.7）+ Cursor/Claude MCP 一次性配稳，或定制批量参数化/代理模型流水线，无需购买企业闭源授权，直接按单透明报价：
+
+| 服务档位 | 透明价（国内 / 海外） | 交付标准（拒绝“假收敛彩虹云图”） |
+|---|---|---|
+| **1v1 部署 / 不收敛单模型急救** | **`¥199` / `$199`** | Abaqus 2020–2025（Py2.7）+ MCP 远程配通，**或**单个卡死模型（接触/弹塑性/屈曲/显式沙漏）真机跑通，附 `.sta` 收敛证据、`ALLAE/ALLIE` 能量校验与逐行修改清单 |
+| **非线性滞回 / 试验曲线对标标定** | **单工况 `¥799`｜多工况统一本构 `¥1,699`** | 对标实测荷载-位移曲线（骨架、峰值承载力、捏缩与卸载刚度），交付可算 `.inp` + 论文级高清对比图 + 15 分钟模型逻辑讲解（确保答辩/汇报讲得通） |
+| **批量参数化真算 + AI 代理模型** | **`¥1,999 起` / `$1,200+`** | 定制批量 `.inp` 扫参、自动 ODB 提取脚本或浏览器/Python 实时代理预测器（[查看 120 组 Abaqus 2021 真算实测案例](https://stylefuse.top/abaqus-surrogate/)） |
+| **企业闭源商业授权** | **`¥60,000/年 起`** | 闭源嵌入/商业再分发或封闭 SaaS 托管，详见 [LICENSING.md](LICENSING.md) |
+
+- **防骗与交易保障**：支持**闲鱼平台担保交易（真机跑通发曲线/录屏验货后再确认收货）**。可直接发 `.msg`/`.sta` 报错摘要至 `zhaoshaofeng892@gmail.com` 或通过 **[在线服务页](https://stylefuse.top/abaqus-pro/)** 提交，4 小时内免费反馈病因方向与一口价排期。
 
 ---
 

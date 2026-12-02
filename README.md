@@ -5,6 +5,7 @@
 [![CI](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Tomsabay/abaqus_agent/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
 [![Commercial licence](https://img.shields.io/badge/commercial%20licence-available-FF6B2B)](LICENSING.md)
+[![Paid Setup & Debug](https://img.shields.io/badge/Paid_Setup_%26_Debug-%24199_%7C_%C2%A5199-10b981)](#need-a-stubborn-model-fixed-or-1v1-setup)
 [![MCP Ready](https://img.shields.io/badge/MCP-Cursor%20%7C%20Claude%20Code-0ea5e9)](#connect-to-cursor--claude-code-mcp-server)
 [![Live Playground](https://img.shields.io/badge/▶_Live_3D_Playground-No_Install_Required-22c55e)](https://tomsabay.github.io/abaqus_agent/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
@@ -63,6 +64,21 @@ Drop this into `.cursor/mcp.json` or Claude Desktop config to give your AI codin
   }
 }
 ```
+
+---
+
+## Need a Stubborn Model Fixed or 1v1 Setup?
+
+Using `abaqus_agent` under AGPL-3.0 is **100% free** (including internally at companies). If you are under a deadline and want the author to directly fix a non-converging model, wire Abaqus 2020–2025 + MCP cleanly on your machine, or build a custom batch/surrogate pipeline, transparent fixed-scope options are available — no enterprise licence required:
+
+| Scope | Fixed Price (Global / CN) | What You Get |
+|---|---|---|
+| **1v1 Setup or Convergence Triage** | **`$199` / `¥199`** | End-to-end Abaqus 2020–2025 (Py2.7) + Cursor/Claude MCP setup, **or** root-cause fix for one stubborn `.inp`/`.msg` non-convergence case (verified with real `.sta` + `ALLAE/ALLIE` energy check + line-by-line patch log) |
+| **Experimental Curve Calibration** | **`$500` / `¥799–¥1,699`** | Nonlinear cyclic/hysteretic/contact calibration against test data (peak load, pinching, unloading stiffness, quantitative error table, solved `.inp`, and 15-min walkthrough) |
+| **Custom Batch / Surrogate Pipeline** | **`$1,200+` / `¥1,999+`** | Automated multi-case `.inp` sweep, custom ODB KPI extractor, or browser/Python surrogate predictor ([see live 120-run Abaqus 2021 benchmark](https://stylefuse.top/abaqus-surrogate/?lang=en)) |
+| **Closed-Source Commercial Licence** | **`CNY 60,000+/yr`** | Proprietary embedding or closed SaaS redistribution — open pricing in [LICENSING.md](LICENSING.md) |
+
+- **Zero upfront guesswork**: Send your `.msg`/`.sta` (or anonymized error summary) via **[stylefuse.top/abaqus-pro](https://stylefuse.top/abaqus-pro/?lang=en)** or email `zhaoshaofeng892@gmail.com` — you get an honest root-cause direction and fixed turnaround quote within 4 hours.
 
 ---
 

@@ -41,6 +41,22 @@ AGPL 常被过度解读成"碰了就得开源"。它不是。按 AGPL 使用本�
 
 ## 价格
 
+### A. 个人 / 课题组 / 工程团队按单技术服务（无需购买企业闭源授权）
+
+如果你只是希望在自己机器上快速落地，或解决手头卡死的非线性模型，**不需要**购买下方的闭源商业授权，按单明码标价（支持闲鱼平台担保交易 / 微信 / 对公）：
+
+| 服务项 | 覆盖范围 | 价格 |
+|---|---|---|
+| **1v1 环境部署 / 单模型不收敛急救** | Abaqus 2020–2025（Py2.7）+ MCP 配通，或单个 `.inp` 卡死真机调通 + 能量校验 + 修改清单 | **¥199 / 次** |
+| **非线性试验曲线对标标定** | 滞回/骨架/峰值/刚度退化对齐实测数据，含可算 `.inp`、高清对比图与 15 分钟逻辑讲解 | **¥799（单工况）/ ¥1,699（多工况统一本构）** |
+| **批量参数化 / 代理模型定制流水线** | 定制批量 `.inp` 扫参、ODB KPI 提取或实时代理模型（含源码交付） | **¥1,999 起** |
+
+在线提交与案例参考：[https://stylefuse.top/abaqus-pro/](https://stylefuse.top/abaqus-pro/) ｜ 邮箱：`zhaoshaofeng892@gmail.com`
+
+---
+
+### B. 闭源商业授权（仅适用于上述情形 A / B）
+
 以下价格自 2026-08-01 起有效，按**单一法人实体**计，不限内部使用人数、不限机器数。
 
 | 授权 | 覆盖范围 | 价格 |
@@ -97,6 +113,22 @@ You need a commercial licence in exactly two cases:
   corresponding source.
 - **B — Network service.** You offer it to users over a network without
   offering those users the corresponding source. This is AGPL §13.
+
+### Engineering Support & Custom Pipelines (No Commercial Licence Needed)
+
+If you use `abaqus_agent` internally under AGPL and simply want fast hands-on help from the author, you do **not** need an enterprise commercial licence:
+
+| Service | Scope | Fixed Price |
+|---|---|---|
+| **1v1 Setup or Convergence Triage** | Abaqus 2020–2025 (Py2.7) + MCP setup, or fixing one stubborn non-converging `.inp` with `.sta` + energy check | **USD 199** |
+| **Experimental Curve Calibration** | Nonlinear/cyclic parameter calibration against test data + solved `.inp` + quantitative error report | **USD 500** |
+| **Custom Batch / Surrogate Pipeline** | Automated parametric sweep, custom ODB KPI extractor, or browser/Python surrogate predictor | **USD 1,200+** |
+
+Details & 4-hour technical review: [https://stylefuse.top/abaqus-pro/?lang=en](https://stylefuse.top/abaqus-pro/?lang=en) | Email: `zhaoshaofeng892@gmail.com`
+
+---
+
+### Closed-Source Commercial Licences (Cases A & B Only)
 
 | Licence | Scope | Price |
 |---|---|---|
