@@ -1,9 +1,64 @@
-# 授权说明 / Licensing
+# Licensing & Engineering Support
+
+**English** | [简体中文说明见下方 ↓](#授权说明简体中文)
+
+`Abaqus Agent` is dual-licensed under **AGPL-3.0-or-later** and a **Commercial Licence**.
+All pricing is published transparently on this page — no *"contact sales for a quote"*.
+
+- **Direct Contact**: `zhaoshaofeng892@gmail.com` | **Telegram (Instant Async)**: [@Aboutxx1](https://t.me/Aboutxx1)
+
+---
+
+## 1. Most Users Do Not Need to Buy a Licence
+
+Using `abaqus_agent` under **AGPL-3.0** is **100% free**, including inside commercial companies:
+
+- Running simulations internally, post-processing `.odb` results, and delivering reports/models to your clients triggers **zero** AGPL obligation (AGPL governs the software code itself, never the simulation outputs).
+- Modifying it for internal company workflows, research, teaching, or publishing papers is completely free.
+
+You only need a paid **Closed-Source Commercial Licence** in two narrow cases:
+- **Case A — Closed-Source Redistribution**: Shipping `abaqus_agent` (or a derivative) inside a proprietary product outside your organization without providing source code.
+- **Case B — Hosted Network / SaaS Service**: Offering a modified/hosted `abaqus_agent` over a network without offering users the corresponding source code (AGPL §13).
+
+---
+
+## 2. Fixed-Scope Abaqus Engineering Support & Custom Pipelines (USD)
+
+If you use `abaqus_agent` internally under AGPL and simply want fast, solver-verified hands-on engineering help from the author, **no enterprise licence is needed**:
+
+| Service | Scope & Deliverables (Verified on Real Abaqus 2020–2025) | Fixed Price (USD) |
+|---|---|---|
+| **1v1 MCP Setup or Convergence Rescue** | End-to-end Abaqus 2020–2025 (Py2.7) + Cursor/Claude MCP setup, **or** root-cause repair of one stubborn non-converging `.inp`/`.msg` (verified `.sta` + `ALLAE/ALLIE` energy check + exact patch diff) | **$149 – $199** |
+| **Experimental Curve Calibration** | Nonlinear / cyclic hysteresis / pinching / contact / CDP / subroutine parameter calibration against lab test CSV + runnable `.inp`/`.py` + quantitative peak/energy error plots | **$399 – $699** |
+| **Custom Parametric / ODB / Surrogate Pipeline** | Automated multi-case `.inp` batch sweep, portable Abaqus Python `.odb` KPI extractor, or fast surrogate model pipeline (full source included) | **$999+** |
+
+- **How it works (Proof before handoff)**: Send your `.msg`/`.sta` tail or brief via **Telegram [@Aboutxx1](https://t.me/Aboutxx1)**, email `zhaoshaofeng892@gmail.com`, or **[stylefuse.top/abaqus-pro](https://stylefuse.top/abaqus-pro/?lang=en)**. You receive a concrete physical root-cause assessment and fixed quote within 4 hours, and verified convergence/overlay plots before final settlement (Upwork Direct Contract / wire / invoice supported).
+
+---
+
+## 3. Closed-Source Commercial Licences (Cases A & B Only)
+
+Per single legal entity, unlimited internal seats and machines (effective 2026-08-01):
+
+| Licence Tier | Coverage | Price (USD / CNY) |
+|---|---|---|
+| **Embedded Licence** | Closed-source distribution in one product line, or one hosted network service (includes 1 year of updates) | **$8,500 / yr** (`¥60,000 / 年`) |
+| **Enterprise Licence** | Unlimited product lines and hosted services, subsidiaries included (includes 1 year of updates) | **$21,000 / yr** (`¥150,000 / 年`) |
+| **Perpetual Buyout** | Permanent closed-source right to the version current at signing (excludes future major versions) | **$42,000 one-off** (`¥300,000 一次性`) |
+| **Priority Support SLA** *(optional add-on)* | 4-business-hour first response & Abaqus version compatibility troubleshooting | **$5,800 / yr** (`¥40,000 / 年`) |
+
+> **Important Note on Solver Licensing**: A commercial licence covers *this repository's code only*. It grants no rights to any commercial FEA solver — Abaqus® is licensed separately by Dassault Systèmes. This toolkit neither bundles nor redistributes Abaqus; it invokes the user's own local installation (`BYOL`). Free for academic institutions and registered open-source non-profits even in Cases A & B — just email us.
+
+---
+
+<a id="授权说明简体中文"></a>
+
+# 授权说明（简体中文）
 
 Abaqus Agent 采用 **AGPL-3.0-or-later + 商业授权** 的双许可模式。
 本页把价格和联系方式直接写出来，不搞"联系我们获取报价"。
 
-**联系方式**：zhaoshaofeng892@gmail.com（主题请写 `[授权]`）
+**联系方式**：`zhaoshaofeng892@gmail.com`（主题请写 `[授权]` 或 `[排障]`）｜ Telegram：[@Aboutxx1](https://t.me/Aboutxx1)
 
 ---
 
@@ -39,7 +94,7 @@ AGPL 常被过度解读成"碰了就得开源"。它不是。按 AGPL 使用本�
 
 ---
 
-## 价格
+## 价格（国内人民币标准）
 
 ### A. 个人 / 课题组 / 工程团队按单技术服务（无需购买企业闭源授权）
 
@@ -94,53 +149,3 @@ AGPL 常被过度解读成"碰了就得开源"。它不是。按 AGPL 使用本�
   对接用的契约必须能被自由抄走，否则没人会来对接
 - 公开发布的课程与文章材料是 **CC BY 4.0**，署名即可转载。这些内容不在本仓库内
 - 第三方组件见 `THIRD_PARTY_NOTICES.md`
-
----
-
-# Licensing (English)
-
-Abaqus Agent is dual-licensed: **AGPL-3.0-or-later**, or a commercial licence.
-Contact: zhaoshaofeng892@gmail.com (subject line `[licensing]`).
-
-**Most users do not need to buy anything.** Using this under the AGPL is free,
-including commercially. Running it inside your company, modifying it, and
-delivering the *results* to your clients triggers no obligation at all.
-
-You need a commercial licence in exactly two cases:
-
-- **A — Closed distribution.** You ship this (or a derivative, or a product
-  containing it) outside your organisation without offering the recipients the
-  corresponding source.
-- **B — Network service.** You offer it to users over a network without
-  offering those users the corresponding source. This is AGPL §13.
-
-### Engineering Support & Custom Pipelines (No Commercial Licence Needed)
-
-If you use `abaqus_agent` internally under AGPL and simply want fast hands-on help from the author, you do **not** need an enterprise commercial licence:
-
-| Service | Scope | Fixed Price |
-|---|---|---|
-| **1v1 Setup or Convergence Triage** | Abaqus 2020–2025 (Py2.7) + MCP setup, or fixing one stubborn non-converging `.inp` with `.sta` + energy check | **USD 199** |
-| **Experimental Curve Calibration** | Nonlinear/cyclic parameter calibration against test data + solved `.inp` + quantitative error report | **USD 500** |
-| **Custom Batch / Surrogate Pipeline** | Automated parametric sweep, custom ODB KPI extractor, or browser/Python surrogate predictor | **USD 1,200+** |
-
-Details & 4-hour technical review: [https://stylefuse.top/abaqus-pro/?lang=en](https://stylefuse.top/abaqus-pro/?lang=en) | Email: `zhaoshaofeng892@gmail.com`
-
----
-
-### Closed-Source Commercial Licences (Cases A & B Only)
-
-| Licence | Scope | Price |
-|---|---|---|
-| Embedded | One product line, or one network service. Includes one year of updates | **CNY 60,000 / year** |
-| Enterprise | Unlimited product lines and services, subsidiaries included. Includes one year of updates | **CNY 150,000 / year** |
-| Perpetual | Permanent closed-source use of the version current at signing; no future versions | **CNY 300,000 one-off** |
-| Support SLA (optional add-on) | First response within 4 business hours | **CNY 40,000 / year** |
-
-A commercial licence covers *this repository's code only*. It grants no rights
-to any solver: Abaqus is licensed by Dassault Systèmes, and this project
-neither bundles nor redistributes it — it locates and invokes whatever the user
-installed. See `NOTICE`.
-
-Free for academic use and for registered open-source non-profits, in cases A
-and B alike. Just email and say what it is for.

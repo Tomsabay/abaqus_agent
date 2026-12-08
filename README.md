@@ -73,12 +73,12 @@ Using `abaqus_agent` under AGPL-3.0 is **100% free** (including internally at co
 
 | Scope | Fixed Price (Global / CN) | What You Get |
 |---|---|---|
-| **1v1 Setup or Convergence Triage** | **`$199` / `¥199`** | End-to-end Abaqus 2020–2025 (Py2.7) + Cursor/Claude MCP setup, **or** root-cause fix for one stubborn `.inp`/`.msg` non-convergence case (verified with real `.sta` + `ALLAE/ALLIE` energy check + line-by-line patch log) |
-| **Experimental Curve Calibration** | **`$500` / `¥799–¥1,699`** | Nonlinear cyclic/hysteretic/contact calibration against test data (peak load, pinching, unloading stiffness, quantitative error table, solved `.inp`, and 15-min walkthrough) |
-| **Custom Batch / Surrogate Pipeline** | **`$1,200+` / `¥1,999+`** | Automated multi-case `.inp` sweep, custom ODB KPI extractor, or browser/Python surrogate predictor ([see live 120-run Abaqus 2021 benchmark](https://stylefuse.top/abaqus-surrogate/?lang=en)) |
-| **Closed-Source Commercial Licence** | **`CNY 60,000+/yr`** | Proprietary embedding or closed SaaS redistribution — open pricing in [LICENSING.md](LICENSING.md) |
+| **1v1 Setup or Convergence Triage** | **`$149–$199` / `¥199`** | End-to-end Abaqus 2020–2025 (Py2.7) + Cursor/Claude MCP setup, **or** root-cause fix for one stubborn `.inp`/`.msg` non-convergence case (verified with real `.sta` + `ALLAE/ALLIE` energy check + line-by-line patch log) |
+| **Experimental Curve Calibration** | **`$399–$699` / `¥799–¥1,699`** | Nonlinear cyclic/hysteretic/contact calibration against test data (peak load, pinching, unloading stiffness, quantitative error table, solved `.inp`, and written walkthrough) |
+| **Custom Batch / Surrogate Pipeline** | **`$999+` / `¥1,999+`** | Automated multi-case `.inp` sweep, custom ODB KPI extractor, or browser/Python surrogate predictor ([see live 120-run Abaqus 2021 benchmark](https://stylefuse.top/abaqus-surrogate/?lang=en)) |
+| **Closed-Source Commercial Licence** | **`$8,500+/yr` (`¥60,000+/yr`)** | Proprietary embedding or closed SaaS redistribution — open pricing in [LICENSING.md](LICENSING.md) |
 
-- **Zero upfront guesswork**: Send your `.msg`/`.sta` (or anonymized error summary) via **[stylefuse.top/abaqus-pro](https://stylefuse.top/abaqus-pro/?lang=en)** or email `zhaoshaofeng892@gmail.com` — you get an honest root-cause direction and fixed turnaround quote within 4 hours.
+- **Zero upfront guesswork**: Send your `.msg`/`.sta` (or anonymized error summary) on **Telegram [@Aboutxx1](https://t.me/Aboutxx1)**, via **[stylefuse.top/abaqus-pro](https://stylefuse.top/abaqus-pro/?lang=en)**, or by email to `zhaoshaofeng892@gmail.com` — you get an honest physical root-cause assessment and fixed turnaround quote within 4 hours (verified solver plots shared before settlement; Upwork Direct Contract supported).
 
 ---
 
